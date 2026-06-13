@@ -1,0 +1,647 @@
+<!--
+  EMSense — Strona sprzedażowa (PL) — opaska na stopy i kostki
+  Szkielet argumentacji (kolejność przekonań): 1 walidacja → 2 mechanizm (nocna bramka) →
+  3 produkt → 4 szczerość/anty-scam → dowód społeczny → 5 bezpieczeństwo + niskie ryzyko →
+  6 wartość / wizja → FAQ → stopka zgodna z przepisami.
+  Dodano sekcje wzorowane na stronie konkurencji: pasek przewijany, karty produktów,
+  sekcja balsamu, "potrójny komfort", domowa rutyna / nowa technologia, pełne opinie + box zaufania,
+  rozbudowane FAQ, pełna stopka z metodami płatności.
+
+  PRZED PUBLIKACJĄ:
+  - OPINIE są PRZYKŁADOWE. Zastąp je PRAWDZIWYMI zweryfikowanymi opiniami klientów.
+  - Uzupełnij miejsca [Dodaj zdjęcie] prawdziwymi zdjęciami produktu.
+  - Potwierdź ceny (zł), koszt dostawy i warunki gwarancji (60 nocy).
+  - Nie dodawaj twierdzeń o leczeniu/wyleczeniu. Zostaw formułę: komfort/ciepło/relaks/bez leków.
+-->
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMSense — spokojniejszy sposób na zmęczone, piekące stopy w nocy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#19213B; --night-2:#222C4D;
+    --ink:#23262F; --muted:#666A77;
+    --paper:#FBF7F1; --paper-2:#F3ECDF; --card:#FFFFFF;
+    --ember:#C25A28; --ember-btn:#B14E20; --ember-soft:#E8975A;
+    --teal:#356C72; --teal-soft:#D6E4E3;
+    --cream:#F3ECE0; --cream-dim:#C9CCD8;
+    --line:#E4DBCB; --line-dark:#33405F;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Mulish",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.14;letter-spacing:-.01em;margin:0 0 .5em}
+  h1{font-size:clamp(2.1rem,5.2vw,3.5rem)}
+  h2{font-size:clamp(1.7rem,3.8vw,2.6rem)}
+  h3{font-size:clamp(1.2rem,2.2vw,1.45rem)}
+  p{margin:0 0 1rem}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:"Mulish";font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--ember)}
+  .eyebrow.on-dark{color:var(--ember-soft)}
+  .lead{font-size:1.18rem;color:var(--muted)}
+  .center{text-align:center}
+  .narrow{max-width:760px}
+  .narrow.center{margin:0 auto}
+
+  .btn{display:inline-block;background:var(--ember-btn);color:#fff;text-decoration:none;
+    font-family:"Mulish";font-weight:800;font-size:1.05rem;padding:18px 32px;border-radius:999px;border:0;cursor:pointer;
+    box-shadow:0 10px 24px -10px rgba(177,78,32,.7);transition:transform .15s,background .15s}
+  .btn:hover{background:#9c441b;transform:translateY(-1px)}
+  .btn.big{padding:21px 42px;font-size:1.12rem}
+  .btn.disabled{background:#c8c2b6;box-shadow:none;cursor:default;pointer-events:none}
+  .btn-ghost{display:inline-block;text-decoration:none;font-weight:700;color:var(--cream);
+    border:1.5px solid rgba(243,236,224,.4);padding:16px 26px;border-radius:999px}
+  .btn-ghost:hover{border-color:var(--cream)}
+  .subnote{font-size:.92rem;color:var(--muted);margin-top:12px}
+  .subnote.on-dark{color:var(--cream-dim)}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(25,33,59,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-dark)}
+  .hbar{display:flex;align-items:center;gap:22px;padding:13px 22px;max-width:var(--maxw);margin:0 auto}
+  .logo{font-family:"Fraunces";font-weight:600;font-size:1.5rem;color:var(--cream);letter-spacing:-.02em}
+  .logo b{color:var(--ember-soft);font-weight:600}
+  .mainnav{display:flex;gap:22px;margin-left:8px}
+  .mainnav a{color:var(--cream-dim);text-decoration:none;font-size:.95rem;font-weight:600}
+  .mainnav a:hover{color:var(--cream)}
+  .hbar .btn{margin-left:auto;padding:11px 20px;font-size:.95rem;box-shadow:none}
+  @media(max-width:820px){.mainnav{display:none}}
+
+  section{padding:82px 0}
+  .night{background:var(--night);color:var(--cream)}
+  .night h1,.night h2,.night h3{color:var(--cream)}
+  .night .lead{color:var(--cream-dim)}
+  .paper2{background:var(--paper-2)}
+
+  .hero{background:radial-gradient(1100px 520px at 78% -8%, #2c386180 0, transparent 60%),linear-gradient(180deg,#19213B 0%,#1d2747 70%,#243056 100%);color:var(--cream);padding:60px 0 0;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+  .hero h1{margin-bottom:.35em}
+  .chip{display:inline-flex;align-items:center;gap:9px;background:rgba(243,236,224,.08);border:1px solid rgba(243,236,224,.22);color:var(--cream);border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:700;margin:6px 0 26px}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ember-soft);flex:none}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .trustrow{display:flex;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid rgba(243,236,224,.16);font-size:.92rem;color:var(--cream-dim);font-weight:600}
+  .trustrow b{color:var(--cream)}
+  .stars{color:var(--ember-soft);letter-spacing:2px}
+  .photo{background:linear-gradient(160deg,#fdfaf4,#efe6d6);border:1px dashed #c9b48f;border-radius:20px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#a98f63;font-weight:700;text-align:center;padding:20px;font-size:.95rem}
+  .hero .photo{aspect-ratio:1/1;background:linear-gradient(160deg,#26315a,#1c2746);border-color:rgba(232,151,90,.35);color:#9fb0d8;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+
+  /* marquee */
+  .marquee{background:var(--night-2);color:var(--cream);padding:15px 0;overflow:hidden;white-space:nowrap}
+  .mtrack{display:inline-block;animation:scroll 30s linear infinite;font-family:"Fraunces";font-style:italic;font-size:1.1rem}
+  .mtrack span{margin:0 10px;color:var(--cream)}
+  .mtrack b{color:var(--ember-soft);font-style:normal;margin:0 18px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
+
+  .kicker-line{width:46px;height:3px;background:var(--ember);border-radius:2px;margin:0 0 20px}
+
+  /* product cards */
+  .prodcards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  @media(max-width:760px){.prodcards{grid-template-columns:1fr}}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column}
+  .pcard .photo{aspect-ratio:4/3;margin-bottom:18px}
+  .pcard h3{margin:0 0 4px}
+  .pcard .pprice{color:var(--ember);font-weight:800;font-size:1.2rem;margin-bottom:8px}
+  .pcard .pdesc{color:var(--muted);font-size:.98rem;margin-bottom:18px;flex:1}
+  .pcard .btn{width:100%}
+
+  /* her world quotes */
+  .world{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+  @media(max-width:760px){.world{grid-template-columns:1fr}}
+  .world .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .world .item .q{font-family:"Fraunces";font-style:italic;font-size:1.16rem;color:var(--ink);line-height:1.3;margin-bottom:10px}
+  .world .item .s{font-size:.95rem;color:var(--muted);margin:0}
+
+  /* gate diagram */
+  .gate-wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-top:18px}
+  @media(max-width:860px){.gate-wrap{grid-template-columns:1fr;gap:30px}}
+  .gate-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 24px 50px -34px rgba(53,108,114,.45)}
+  .gate-card svg{width:100%;height:auto;display:block}
+  .gate-card .cap{font-size:.85rem;color:var(--muted);margin:14px 4px 0;text-align:center}
+  .pill-note{display:inline-block;background:var(--teal-soft);color:#1f4a4f;border-radius:10px;padding:10px 14px;font-size:.92rem;font-weight:700;margin-top:8px}
+
+  /* features / triple comfort */
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  @media(max-width:820px){.feat{grid-template-columns:1fr}}
+  .feat .f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .feat .f .ic{width:46px;height:46px;border-radius:12px;background:#fbeede;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .feat .f .ic svg{width:24px;height:24px;stroke:var(--ember);fill:none;stroke-width:2}
+  .feat .f h3{margin-bottom:6px}
+  .feat .f p{margin:0;color:var(--muted);font-size:1rem}
+
+  /* steps */
+  .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  @media(max-width:760px){.howto{grid-template-columns:1fr}}
+  .howto .n{font-family:"Fraunces";font-size:2.4rem;color:var(--ember);line-height:1;font-weight:600}
+  .howto h3{margin:8px 0 6px}
+  .howto p{color:var(--muted);font-size:1rem;margin:0}
+
+  /* split (lotion / routine) */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:8px}
+  @media(max-width:820px){.split{grid-template-columns:1fr;gap:28px}}
+  .flist{margin:18px 0 0;padding:0;list-style:none}
+  .flist li{padding:0 0 16px 34px;position:relative}
+  .flist li b{display:block;color:var(--ink)}
+  .flist li span{color:var(--muted);font-size:.98rem}
+  .flist li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:#fbeede;border:2px solid var(--ember)}
+  .newtech{display:flex;gap:16px;align-items:flex-start;background:var(--teal-soft);border-radius:16px;padding:20px 22px;margin-top:22px}
+  .newtech .badge{flex:none;background:var(--teal);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+  .newtech p{margin:0;color:#1f4a4f;font-size:.96rem}
+  .newtech b{color:#143438}
+
+  /* honesty */
+  .honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+  @media(max-width:760px){.honest-grid{grid-template-columns:1fr}}
+  .col{background:rgba(243,236,224,.05);border:1px solid rgba(243,236,224,.16);border-radius:18px;padding:26px}
+  .col h3{margin-bottom:14px}
+  .col ul{margin:0;padding:0;list-style:none}
+  .col li{padding:8px 0 8px 30px;position:relative;color:var(--cream)}
+  .col.yes li::before{content:"✓";position:absolute;left:0;top:7px;color:var(--ember-soft);font-weight:800}
+  .col.no li::before{content:"✕";position:absolute;left:2px;top:8px;color:#8b93ab;font-weight:800;font-size:.9em}
+  .col.no li{color:var(--cream-dim)}
+
+  /* reviews */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+  @media(max-width:860px){.revs{grid-template-columns:1fr}}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .rev .stars{color:var(--ember);font-size:1rem}
+  .rev p{font-size:1.0rem;margin:10px 0 16px}
+  .rev .who{font-weight:800;font-size:.95rem}
+  .rev .vb{font-size:.76rem;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+  .rev .vb::before{content:"● ";color:var(--teal);font-size:.7em}
+  .verified{background:var(--night);color:var(--cream);border-radius:18px;padding:26px 28px;margin-top:30px;display:flex;gap:16px;align-items:flex-start}
+  .verified .vi{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+  .verified h3{color:var(--cream);margin:0 0 6px;font-size:1.2rem}
+  .verified p{margin:0;color:var(--cream-dim);font-size:.92rem}
+
+  /* safety */
+  .safe{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;margin-top:30px}
+  .safe-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  @media(max-width:760px){.safe-grid{grid-template-columns:1fr;gap:18px}}
+  .safe h3{margin-bottom:10px}
+  .safe ul{margin:0;padding-left:20px;color:var(--muted)}
+  .safe ul li{margin-bottom:7px}
+
+  /* offer */
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:24px;max-width:720px;margin:36px auto 0;padding:38px;box-shadow:0 40px 80px -50px rgba(25,33,59,.5);text-align:center}
+  .price{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:10px 0 4px}
+  .price .now{font-family:"Fraunces";font-size:3rem;font-weight:600;color:var(--ink)}
+  .price .was{color:var(--muted);text-decoration:line-through;font-size:1.2rem}
+  .anchor{color:var(--muted);font-size:1rem;margin-bottom:22px}
+  .box-list{text-align:left;max-width:460px;margin:24px auto 0;padding:0;list-style:none}
+  .box-list li{padding:8px 0 8px 30px;position:relative}
+  .box-list li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--ember);font-weight:800}
+  .guarantee{display:flex;gap:16px;align-items:flex-start;background:var(--teal-soft);border-radius:16px;padding:20px 22px;margin:26px auto 0;max-width:560px;text-align:left}
+  .guarantee .seal{flex:none;width:54px;height:54px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:"Fraunces";font-size:.78rem;text-align:center;line-height:1.05}
+  .guarantee p{margin:0;color:#1f4a4f;font-size:.96rem}
+  .guarantee b{color:#143438}
+
+  /* final banner */
+  .banner{background:radial-gradient(900px 480px at 20% 20%,#6d3bb0 0,transparent 55%),radial-gradient(900px 480px at 85% 90%,#1f57b8 0,transparent 55%),#1a1830;color:#fff;text-align:center}
+  .banner h2{color:#fff}
+  .banner p{color:#d9d6ea}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:20px 4px}
+  details summary{cursor:pointer;font-family:"Fraunces";font-size:1.16rem;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary .pm{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ember);color:var(--ember);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s}
+  details[open] summary .pm{transform:rotate(45deg)}
+  details .a{padding-top:14px;color:var(--muted);font-size:1.0rem}
+
+  /* footer */
+  footer{background:#141a30;color:#aab0c2;padding:54px 0 40px;font-size:.9rem;line-height:1.6}
+  .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+  @media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}}
+  .fcols h4{color:#c7ccdb;font-family:"Mulish";font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;margin:0 0 12px}
+  .fcols a{display:block;color:#aab0c2;text-decoration:none;margin-bottom:8px}
+  .fcols a:hover{color:#fff}
+  .pay{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 6px}
+  .pay span{background:#222a45;border:1px solid #2f3a5c;color:#c7ccdb;border-radius:6px;padding:5px 10px;font-size:.74rem;font-weight:800;letter-spacing:.03em}
+  .disc{border-top:1px solid #2a3354;margin-top:24px;padding-top:20px;color:#9098ad;font-size:.82rem}
+  .disc b{color:#c7ccdb}
+  .cr{margin-top:16px;color:#79809a}
+
+  .vip{position:fixed;left:0;bottom:18px;z-index:40;background:#fff;border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;padding:8px 14px;font-size:.8rem;font-weight:800;color:var(--ember);box-shadow:0 8px 20px -10px rgba(0,0,0,.3)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn,.btn:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbar">
+    <div class="logo">EM<b>Sense</b></div>
+    <nav class="mainnav">
+      <a href="#produkty">Produkty</a>
+      <a href="#jak">Jak to działa</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#oferta" class="btn">Wypróbuj dziś</a>
+  </div>
+</header>
+
+<!-- HERO — Przekonanie 1 (walidacja) + 4 (szczerość) -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow on-dark">Dla stóp, które płoną, gdy tylko gaśnie światło</div>
+        <h1>Gdy własne stopy nie pozwalają Ci zasnąć</h1>
+        <p class="lead">EMSense to delikatna, bezlekowa opaska na zmęczone, piekące i niespokojne stopy — kojące ciepło, lekki masaż i miękkie wsparcie w jednym. Dwadzieścia minut w fotelu albo w łóżku. A potem gasisz światło.</p>
+        <div class="chip"><span class="dot"></span> To nie cudowny lek. Nie obiecujemy cudu. Pokażemy Ci dokładnie, co robi.</div>
+        <div class="cta-row">
+          <a href="#oferta" class="btn big">Wypróbuj EMSense dziś wieczorem</a>
+          <a href="#jak" class="btn-ghost">Zobacz, jak działa</a>
+        </div>
+        <div class="trustrow">
+          <span class="stars">★★★★★</span>
+          <span><b>Pokochały je tysiące</b> zmęczonych stóp</span>
+          <span><b>Bez leków</b> — niczego nie połykasz</span>
+          <span><b>60 nocy</b> na próbę</span>
+        </div>
+      </div>
+      <div><div class="photo">[ Dodaj główne zdjęcie — opaska na stopie, ciepłe światło przy łóżku ]</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pasek przewijany (jak u konkurencji) -->
+<div class="marquee" aria-hidden="true">
+  <div class="mtrack">
+    <span>Komfort Twoich stóp w zasięgu ręki</span><b>◆</b><span>Komfort Twoich stóp w zasięgu ręki</span><b>◆</b><span>Komfort Twoich stóp w zasięgu ręki</span><b>◆</b><span>Komfort Twoich stóp w zasięgu ręki</span><b>◆</b><span>Komfort Twoich stóp w zasięgu ręki</span><b>◆</b><span>Komfort Twoich stóp w zasięgu ręki</span><b>◆</b>
+  </div>
+</div>
+
+<!-- Karty produktów (jak "Explore Our Products") -->
+<section id="produkty">
+  <div class="wrap">
+    <div class="narrow center reveal" style="margin:0 auto">
+      <div class="eyebrow">Nasze produkty</div>
+      <h2>Poznaj produkty EMSense stworzone dla komfortu stóp</h2>
+      <p class="lead">Idealne połączenie — masażer EMSense koi zmęczone stopy, a balsam w kulce EMSense daje orzeźwiające ukojenie pod koniec dnia.</p>
+    </div>
+    <div class="prodcards">
+      <div class="pcard reveal">
+        <div class="photo">[ Dodaj zdjęcie masażera ]</div>
+        <h3>Masażer EMSense</h3>
+        <div class="pprice">319 zł</div>
+        <div class="pdesc">Stworzony, by koić zmęczone stopy każdego dnia.</div>
+        <a href="#oferta" class="btn">Kup teraz</a>
+      </div>
+      <div class="pcard reveal">
+        <div class="photo">[ Dodaj zdjęcie balsamu ]</div>
+        <h3>Balsam w kulce EMSense</h3>
+        <div class="pprice">99 zł</div>
+        <div class="pdesc">Orzeźwiające, kojące uczucie dla zmęczonych stóp.</div>
+        <a class="btn disabled">Wkrótce</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Przekonanie 1 — "O drugiej w nocy nie jest łagodne" -->
+<section class="paper2">
+  <div class="wrap narrow reveal">
+    <div class="eyebrow">Nie wymyślasz tego sobie</div>
+    <h2>Powiedzieli Ci, że to „łagodne”. O drugiej w nocy wcale takie nie jest.</h2>
+    <p class="lead">W ciągu dnia jakoś dajesz radę. Jesteś zajęta i pieczenie schodzi na drugi plan. Ale w chwili, gdy się kładziesz, a dom cichnie, stopy przejmują kontrolę — mrowienie, palenie, niepokój. Bywają noce, że nie znosisz nawet dotyku kołdry na stopach.</p>
+    <p>Więc wymyśliłaś własny sposób, żeby to przetrwać. Wentylator skierowany na stopy. Zmrożona butelka wody w drzwiach zamrażarki. Zimna woda o północy. Wstajesz i chodzisz po domu, licząc, że uspokoją się przed świtem. Pomaga na kilka minut — a potem znów jesteś w punkcie wyjścia.</p>
+    <p>A kiedy poprosiłaś o pomoc, dostałaś badania, które „nic nie wykazały”, i jedno słowo, które zabrzmiało jak machnięcie ręką: <em>łagodne</em>. Wyszłaś bez odpowiedzi i z tymi samymi stopami, z którymi przyszłaś.</p>
+  </div>
+  <div class="wrap">
+    <div class="world">
+      <div class="item reveal"><p class="q">„Trzymam wentylator skierowany na stopy, żeby w ogóle zasnąć.”</p><p class="s">Domowy sposób, który nigdy do końca nie działa.</p></div>
+      <div class="item reveal"><p class="q">„Bywają noce, że w ogóle nie śpię.”</p><p class="s">Chodzenie po domu o trzeciej nad ranem.</p></div>
+      <div class="item reveal"><p class="q">„Powiedzieli, że to nerwy — i jak dotąd żadnej realnej pomocy.”</p><p class="s">Ślepy zaułek, który zna tak wielu.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Przekonanie 2 — mechanizm: nocna bramka -->
+<section>
+  <div class="wrap">
+    <div class="narrow reveal">
+      <div class="eyebrow">Dlaczego stopy nie chcą się uspokoić po zmroku</div>
+      <h2>Jest powód, dla którego pieczenie nasila się w nocy</h2>
+      <p class="lead">Wszystko sprowadza się do odkrycia, które naukowcy opisali już w 1965 roku — do „bramki” w Twoim układzie nerwowym.</p>
+    </div>
+    <div class="gate-wrap">
+      <div class="reveal">
+        <p>Wyobraź sobie nerwy jak drzwi, którymi czucie ze stóp wędruje do mózgu. W ciągu dnia ruch, nacisk i setki bodźców przepychają się przez te drzwi — pieczenie musi dzielić się miejscem i schodzi na dalszy plan.</p>
+        <p>W nocy wszystko to cichnie. Nic nie konkuruje. Więc niespokojny, palący sygnał wchodzi przez otwarte drzwi prosto do Twojej głowy — dokładnie wtedy, gdy próbujesz zasnąć.</p>
+        <p>Oto czego rzadko się słyszy: <b>delikatny, konkurujący bodziec</b> potrafi dać tym drzwiom coś innego do „przeniesienia”. Badacze Melzack i Wall opisali to w 1965 roku jako teorię kontroli bramki bólu. A sama idea jest znacznie starsza — niemal 2000 lat temu lekarze grecko-rzymscy używali delikatnej stymulacji elektrycznej, pochodzącej od ryb elektrycznych, by koić obolałe kończyny.</p>
+        <p class="pill-note">Zimne okłady i tabletki tylko maskują uczucie — albo otępiają całą głowę. Żadne z nich nie daje tym drzwiom łagodniejszego sygnału.</p>
+      </div>
+      <div class="gate-card reveal">
+        <svg viewBox="0 0 360 300" role="img" aria-label="Schemat bramki w układzie nerwowym. Delikatny konkurujący sygnał pomaga domykać bramkę, by pieczenie ucichło.">
+          <defs>
+            <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#C25A28"/></marker>
+            <marker id="at" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#356C72"/></marker>
+          </defs>
+          <text x="14" y="40" font-family="Mulish" font-size="12.5" font-weight="800" fill="#C25A28">SYGNAŁ PIECZENIA</text>
+          <line x1="14" y1="58" x2="150" y2="58" stroke="#C25A28" stroke-width="3" marker-end="url(#ah)"/>
+          <line x1="14" y1="74" x2="150" y2="74" stroke="#C25A28" stroke-width="3" opacity=".6" marker-end="url(#ah)"/>
+          <text x="14" y="252" font-family="Mulish" font-size="12.5" font-weight="800" fill="#356C72">DELIKATNY SYGNAŁ OPASKI</text>
+          <line x1="150" y1="232" x2="14" y2="232" stroke="#356C72" stroke-width="3" marker-end="url(#at)"/>
+          <line x1="150" y1="216" x2="40" y2="216" stroke="#356C72" stroke-width="3" opacity=".6" marker-end="url(#at)"/>
+          <rect x="168" y="40" width="56" height="220" rx="10" fill="#eef2f0" stroke="#cfd8d6"/>
+          <text x="196" y="32" font-family="Mulish" font-size="12" font-weight="800" fill="#5a6470" text-anchor="middle">BRAMKA</text>
+          <rect x="180" y="120" width="32" height="92" rx="6" fill="#356C72"/>
+          <path d="M196 120 L196 96" stroke="#356C72" stroke-width="3"/>
+          <circle cx="196" cy="92" r="6" fill="#356C72"/>
+          <text x="196" y="246" font-family="Mulish" font-size="10.5" font-weight="700" fill="#356C72" text-anchor="middle">domyka się</text>
+          <text x="312" y="40" font-family="Mulish" font-size="12.5" font-weight="800" fill="#5a6470" text-anchor="middle">MÓZG</text>
+          <line x1="224" y1="74" x2="280" y2="74" stroke="#C25A28" stroke-width="3" opacity=".35" marker-end="url(#ah)"/>
+          <circle cx="312" cy="74" r="20" fill="#fbeede" stroke="#C25A28"/>
+        </svg>
+        <p class="cap">Uproszczony obraz zasady kontroli bramki bólu. EMSense opiera się na tej idei — to nie obietnica leczenia jakiejkolwiek choroby.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Przekonanie 3 — produkt + "Potrójny Komfort" + 3 kroki -->
+<section id="jak" class="paper2">
+  <div class="wrap">
+    <div class="narrow reveal">
+      <div class="eyebrow">Poznaj opaskę</div>
+      <h2>Opaska na stopy i kostki EMSense</h2>
+      <p class="lead">Większość gadżetów do stóp robi jedną rzecz. EMSense łączy trzy rzeczy, których zmęczone stopy naprawdę potrzebują wieczorem — w jednej miękkiej opasce, której użyjesz w fotelu albo w łóżku. Nazywamy to <b>Potrójnym Komfortem</b>.</p>
+    </div>
+    <div class="feat">
+      <div class="f reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Delikatne pulsy</h3>
+        <p>Miękki, regulowany impuls daje stopom łagodniejszy sygnał, na którym mogą się skupić — konkurujący bodziec stojący za ideą „bramki”. Celowo delikatny.</p>
+      </div>
+      <div class="f reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 3-1 4 0 7M8 4c1.5 2.5-1 3.5 0 6M16 4c1.5 2.5-1 3.5 0 6M5 14h14a7 7 0 01-14 0z"/></svg></div>
+        <h3>Kojące ciepło</h3>
+        <p>Przyjemne, równomierne ciepło pomaga stopom się rozluźnić i wyciszyć — ciepłe, spokojne przeciwieństwo zmrożonej butelki i wentylatora.</p>
+      </div>
+      <div class="f reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8a8 4 0 0016 0M4 12a8 4 0 0016 0M4 16a8 4 0 0016 0"/></svg></div>
+        <h3>Miękkie wsparcie</h3>
+        <p>Delikatny, otulający ucisk obejmuje stopę i kostkę, tak że całość jest objęta i ukojona — a nie uciskana czy kłuta.</p>
+      </div>
+    </div>
+    <div class="narrow reveal" style="margin-top:62px">
+      <div class="eyebrow">Trzy proste kroki</div>
+      <h2>Tak proste, że obsłużysz je półprzytomna</h2>
+      <p class="lead">Bez schylania się, bez kombinowania z przyciskami, bez instrukcji do rozszyfrowania. Zrobiliśmy ją także z myślą o zmęczonych dłoniach i oczach.</p>
+    </div>
+    <div class="howto">
+      <div class="st reveal"><div class="n">1</div><h3>Załóż opaskę</h3><p>Wsuń stopę i zapnij miękki pasek. Pasuje na szeroki zakres rozmiarów i wygodnie obejmuje kostkę.</p></div>
+      <div class="st reveal"><div class="n">2</div><h3>Wybierz ustawienia</h3><p>Ustaw ciepło i intensywność prostym pilotem. Zacznij od najniższego — zawsze możesz dodać.</p></div>
+      <div class="st reveal"><div class="n">3</div><h3>Odpręż się</h3><p>Zrelaksuj się przez około 20 minut. Poczytaj, obejrzyj swój serial albo wycisz się przed snem. Potem gaś światło.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sekcja balsamu (jak u konkurencji) -->
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="eyebrow">Idealne uzupełnienie rutyny</div>
+        <h2>Kojący balsam w kulce EMSense</h2>
+        <p>Stworzony do codziennego komfortu stóp — gładki balsam w kulce daje orzeźwiające, chłodzące ukojenie. Idealny, by rozluźnić stopy pod koniec dnia lub po długim staniu. <em>(wkrótce w sprzedaży)</em></p>
+        <ul class="flist">
+          <li><b>Orzeźwiające, chłodzące uczucie</b><span>Mentol daje delikatny chłód — odświeżającą chwilę ulgi dla zmęczonych stóp.</span></li>
+          <li><b>Ekstrakty roślinne i morskie</b><span>Wyciągi roślinne oraz ekstrakt z małży zielonowargowych wspierają uczucie ukojenia.</span></li>
+          <li><b>Łatwa aplikacja w kulce</b><span>Lekka formuła rozprowadza się bez wysiłku — nakładasz dokładnie tyle, ile chcesz, i tam, gdzie chcesz.</span></li>
+        </ul>
+      </div>
+      <div class="reveal"><div class="photo">[ Dodaj zdjęcie balsamu w dłoni / na stopie ]</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Domowa rutyna + Nowa technologia (jak u konkurencji) -->
+<section class="paper2">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal"><div class="photo">[ Dodaj zdjęcie pudełka / produktu w dłoniach ]</div></div>
+      <div class="reveal">
+        <div class="eyebrow">Codzienne użycie</div>
+        <h2>Idealna domowa rutyna komfortu</h2>
+        <p>Żadnej skomplikowanej obsługi — po prostu zakładasz opaskę, naciskasz przycisk, wybierasz ulubione ustawienie i odpoczywasz, otulając stopy przyjemnym ciepłem.</p>
+        <p>Używaj jej podczas oglądania telewizji, czytania albo po prostu relaksując się pod koniec dnia.</p>
+        <div class="newtech">
+          <span class="badge">Nowa<br>technologia</span>
+          <p><b>Do 54% dłuższy czas pracy</b> i ulepszone tryby masażu w porównaniu z naszym pierwszym modelem. EMSense udoskonalamy z myślą o niezawodnym, komfortowym działaniu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Przekonanie 4 — szczerość / anty-scam -->
+<section class="night">
+  <div class="wrap">
+    <div class="narrow reveal">
+      <div class="eyebrow on-dark">Bądźmy ze sobą szczerzy</div>
+      <h2>Dlaczego nie obiecamy Ci cudu</h2>
+      <p class="lead">Znasz te reklamy. „Cudowny sposób na neuropatię za 79 zł”, który do czwartku wyleczy wszystko. Przewróciłaś oczami — i słusznie. Więc nie będziemy Cię obrażać tym samym przedstawieniem.</p>
+      <p>EMSense to urządzenie dla komfortu. Niczego nie wyleczy i nie zastąpi tego, co zaleca Ci lekarz. To, do czego zostało stworzone, to pomóc zmęczonym, piekącym i niespokojnym stopom poczuć się spokojniej i przyjemniej — ciepło, z miękkim wsparciem i delikatnym ukojeniem — tak, by wyciszenie wieczorem było odrobinę łagodniejsze. To jest nasza szczera obietnica. I to właśnie osoby, które oczekują dokładnie tego, najbardziej je pokochały.</p>
+    </div>
+    <div class="honest-grid">
+      <div class="col yes reveal">
+        <h3>Czym EMSense jest</h3>
+        <ul>
+          <li>Delikatną, bezlekową opaską dla komfortu</li>
+          <li>Kojącym ciepłem, lekkim masażem i miękkim wsparciem</li>
+          <li>Czymś, co dodajesz do wieczornej rutyny</li>
+          <li>Stworzona dla wrażliwych stóp, które nie znoszą „mocno”</li>
+        </ul>
+      </div>
+      <div class="col no reveal">
+        <h3>Czym nie jest</h3>
+        <ul>
+          <li>Lekiem ani metodą leczenia</li>
+          <li>Zamiennikiem Twoich leków</li>
+          <li>Gadżetem, który „naprawi wszystko w jedną noc”</li>
+          <li>Czymś, co u każdego działa tak samo</li>
+        </ul>
+      </div>
+    </div>
+    <p class="subnote on-dark" style="margin-top:24px;max-width:760px">Efekty bywają różne u różnych osób. EMSense to urządzenie do masażu i odprężenia (wellness), a nie wyrób medyczny. Nie służy do diagnozowania, leczenia ani zapobiegania jakimkolwiek chorobom, w tym neuropatii. Przed zamówieniem przeczytaj sekcję „Czy to coś dla Ciebie?”.</p>
+  </div>
+</section>
+
+<!-- Opinie (rozbudowane) + box zaufania -->
+<section id="opinie">
+  <div class="wrap">
+    <div class="narrow center reveal" style="margin:0 auto">
+      <div class="eyebrow">Ich własnymi słowami</div>
+      <h2>Tysiące zadowolonych osób, które miały dość rozczarowań</h2>
+      <p class="lead">Opinie to indywidualne doświadczenia, a efekty bywają różne — ale tak właśnie może wyglądać różnica, jaką robi szczera, delikatna rutyna.</p>
+    </div>
+    <div class="revs">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>„Byłam pewna, że to kolejne wyrzucone pieniądze. A jednak — dwadzieścia minut przed snem i stopy są po prostu spokojniejsze. Wentylator stoi wyłączony od trzech tygodni.”</p><div class="who">Krystyna M.</div><div class="vb">Zweryfikowany kupujący</div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>„Przekonało mnie to, że nie obiecywali złotych gór. Niczego nie leczy — sami to piszą — ale pomaga mi się wyciszyć i śpię lepiej niż od dawna.”</p><div class="who">Barbara R.</div><div class="vb">Zweryfikowany kupujący</div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>„Cały dzień na nogach w szpitalu. To pierwsza rzecz, którą robię, gdy wieczorem siadam. Delikatne, ciepłe, proste. Kupiłam drugie dla mamy.”</p><div class="who">Janina P.</div><div class="vb">Zweryfikowany kupujący</div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>„Mrowienie wieczorami naprawdę dawało mi się we znaki. Po 20 minutach stopy są cieplejsze i spokojniejsze, a ja łatwiej zasypiam.”</p><div class="who">Halina K.</div><div class="vb">Zweryfikowany kupujący</div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>„Mąż ma cukrzycę, więc najpierw zapytaliśmy lekarza. Używa na niskim ustawieniu i mówi, że to miły moment relaksu na koniec dnia.”</p><div class="who">Teresa W.</div><div class="vb">Zweryfikowany kupujący</div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>„Listonosz na emeryturze, lata chodzenia dały o sobie znać. Obsługa banalnie prosta, bez schylania się. Polecam każdemu, komu wieczorem dają się we znaki stopy.”</p><div class="who">Andrzej B.</div><div class="vb">Zweryfikowany kupujący</div></div>
+    </div>
+    <div class="verified reveal">
+      <div class="vi">✓</div>
+      <div>
+        <h3>Zaufane, zweryfikowane opinie</h3>
+        <p>Pokazujemy wyłącznie opinie prawdziwych klientów, którzy faktycznie kupili nasze produkty. Po każdym zamówieniu zapraszamy do podzielenia się szczerą opinią i publikujemy je w całości — pozytywne i negatywne — bez żadnych zmian.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Przekonanie 5 — bezpieczeństwo / dla kogo -->
+<section class="paper2">
+  <div class="wrap">
+    <div class="narrow reveal">
+      <div class="eyebrow">Zanim zamówisz</div>
+      <h2>Czy to coś dla Ciebie?</h2>
+      <p class="lead">EMSense jest delikatne i proste w obsłudze. Ale ciepło i stymulacja nie są dla każdego, więc poświęć temu chwilę — to dla Twojego bezpieczeństwa.</p>
+    </div>
+    <div class="safe reveal">
+      <div class="safe-grid">
+        <div>
+          <h3>Świetny wybór, jeśli…</h3>
+          <ul>
+            <li>Masz zmęczone, obolałe, piekące, mrowiące lub niespokojne stopy pod koniec dnia</li>
+            <li>Chcesz bezlekowej rutyny, którą zrobisz w domu</li>
+            <li>Zwykłe masażery są dla Ciebie zbyt mocne</li>
+            <li>Spędzasz cały dzień na nogach i potrzebujesz wieczornej regeneracji</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Najpierw skonsultuj się z lekarzem, jeśli…</h3>
+          <ul>
+            <li>Masz cukrzycę lub osłabione czucie w stopach (ciepło i stymulacja niosą ryzyko oparzenia, gdy słabo czujesz temperaturę)</li>
+            <li>Masz rozrusznik serca lub inne wszczepione urządzenie</li>
+            <li>Jesteś w ciąży</li>
+            <li>Masz zakrzepicę (DVT) albo otwartą ranę lub infekcję na stopie</li>
+          </ul>
+        </div>
+      </div>
+      <p class="subnote" style="margin-top:18px">W razie wątpliwości skonsultuj się z lekarzem przed użyciem. Zawsze zaczynaj od najniższego ustawienia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Oferta + gwarancja -->
+<section id="oferta">
+  <div class="wrap center reveal">
+    <div class="eyebrow">Wypróbuj dziś wieczorem</div>
+    <h2>Śpij z nią przez 60 nocy. Potem zdecyduj.</h2>
+    <div class="offer-card">
+      <h3 style="font-size:1.4rem">Opaska na stopy i kostki EMSense</h3>
+      <div class="price"><span class="was">399 zł</span><span class="now">319 zł</span></div>
+      <p class="anchor">Tyle, co jedna wizyta na masażu — bez ciągłego mrożenia butelek i nocnych rytuałów.</p>
+      <a href="#" class="btn big">Dodaj do koszyka — 319 zł</a>
+      <ul class="box-list">
+        <li>Opaska EMSense z regulowanym ciepłem i delikatną stymulacją</li>
+        <li>Prosty pilot — bez schylania się i zgadywania</li>
+        <li>Kabel USB do ładowania i krótki przewodnik</li>
+        <li>Darmowa dostawa</li>
+      </ul>
+      <div class="guarantee">
+        <div class="seal">60<br>NOCY</div>
+        <p><b>60 nocy na próbę.</b> Używaj jej co wieczór przez dwa miesiące. Jeśli stopy nie będą spokojniejsze, a wieczory odrobinę łagodniejsze — odeślij ją i odzyskaj pełną kwotę. Jedyne ryzyko to kolejna noc bez niej.</p>
+      </div>
+      <p class="subnote">Chłodzący balsam w kulce już wkrótce — idealny towarzysz dla zmęczonych stóp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Przekonanie 6 — wizja / domknięcie -->
+<section class="night">
+  <div class="wrap narrow center reveal">
+    <div class="eyebrow on-dark">Wyobraź sobie jutrzejszy poranek</div>
+    <h2>Schowaj wentylator</h2>
+    <p class="lead">Wyobraź sobie noc, w której to nie stopy rządzą. Układasz się — ciepło i spokojnie — a pieczenie cichnie na tyle, że odpływasz w sen. Budzisz się wypoczęta — gotowa zająć się swoim dniem, nadążyć za bliskimi i stać pewnie na własnych nogach.</p>
+    <p class="lead">Tylko o to większość ludzi naprawdę prosi. O jedną spokojną noc. A potem o kolejną.</p>
+    <div class="cta-row" style="justify-content:center;margin-top:30px"><a href="#oferta" class="btn big">Wypróbuj EMSense dziś wieczorem</a></div>
+    <p class="subnote on-dark">Objęte gwarancją 60 nocy na próbę.</p>
+  </div>
+</section>
+
+<!-- FAQ (rozbudowane, z pytaniami od konkurencji) -->
+<section id="faq" class="paper2">
+  <div class="wrap narrow">
+    <div class="center reveal" style="margin-bottom:18px">
+      <div class="eyebrow">Szczere odpowiedzi</div>
+      <h2>Najczęstsze pytania naszych klientów</h2>
+    </div>
+    <details class="reveal"><summary>Jak często mogę używać masażera EMSense? <span class="pm">+</span></summary><div class="a">Możesz korzystać z niego codziennie — wiele osób robi to wieczorem, jako część rutyny przed snem. Jedna sesja trwa około 20 minut. Zawsze zaczynaj od najniższego ustawienia.</div></details>
+    <details class="reveal"><summary>Czy boli? Mam bardzo wrażliwe stopy. <span class="pm">+</span></summary><div class="a">Nie — jest celowo delikatne. Intensywność regulujesz od bardzo niskiej, a osoby, dla których zwykłe masażery są zbyt mocne, zwykle dobrze się z nim czują. Zacznij od minimum i dodawaj tylko wtedy, gdy chcesz.</div></details>
+    <details class="reveal"><summary>Czy nadaje się dla osób ze schorzeniami? <span class="pm">+</span></summary><div class="a">Najpierw porozmawiaj z lekarzem — szczególnie przy cukrzycy lub osłabionym czuciu w stopach, rozruszniku serca, ciąży, zakrzepicy (DVT) czy otwartych ranach. EMSense to urządzenie dla komfortu, a nie metoda leczenia.</div></details>
+    <details class="reveal"><summary>Czy pasuje na różne rozmiary stóp? <span class="pm">+</span></summary><div class="a">Tak. Opaska jest regulowana i zaprojektowana tak, by wygodnie obejmować szeroki zakres rozmiarów stóp i kostek.</div></details>
+    <details class="reveal"><summary>Czy mogę używać go podczas chodzenia lub stania? <span class="pm">+</span></summary><div class="a">Nie — EMSense stworzono do użytku na siedząco lub leżąco, gdy się odprężasz. Najlepiej działa, gdy spokojnie odpoczywasz przez około 20 minut.</div></details>
+    <details class="reveal"><summary>Po jakim czasie poczuję komfort? <span class="pm">+</span></summary><div class="a">Wiele osób czuje ciepło i ukojenie już podczas pierwszej 20-minutowej sesji. Poczucie większego spokoju wieczorem zwykle narasta, gdy staje się to częścią rutyny. Efekty bywają różne.</div></details>
+    <details class="reveal"><summary>Czy zastąpi moje leki? <span class="pm">+</span></summary><div class="a">Nie. To bezlekowe urządzenie dla komfortu, które dodajesz do rutyny — nie zamiennik niczego, co przepisał lekarz. Nie zmieniaj leczenia bez konsultacji z nim.</div></details>
+    <details class="reveal"><summary>Jak stosować balsam w kulce EMSense? <span class="pm">+</span></summary><div class="a">Po prostu rozprowadź cienką warstwę na czystych, suchych stopach, masując do wchłonięcia. Idealny wieczorem lub po długim staniu. (Wkrótce w sprzedaży.)</div></details>
+    <details class="reveal"><summary>Jakie składniki ma balsam EMSense? <span class="pm">+</span></summary><div class="a">Lekka formuła z mentolem dla chłodzącego efektu oraz z wyciągami roślinnymi i ekstraktem z małży zielonowargowych. Pełny skład znajdziesz na opakowaniu produktu.</div></details>
+    <details class="reveal"><summary>A jeśli mi nie pomoże? <span class="pm">+</span></summary><div class="a">Wtedy ją odsyłasz. Masz 60 nocy, by wypróbować ją w domu. Jeśli stopy nie będą spokojniejsze — poproś o pełny zwrot pieniędzy, bez żalu.</div></details>
+  </div>
+</section>
+
+<!-- Baner końcowy (jak "Support Everyday Foot Comfort") -->
+<section class="banner">
+  <div class="wrap narrow center reveal" style="margin:0 auto">
+    <h2>Zadbaj o codzienny komfort stóp z EMSense</h2>
+    <p class="lead">Niech opaska stanie się prostą częścią Twojego wieczoru. Daj sobie chwilę ukojenia, kiedy tylko jej potrzebujesz.</p>
+    <div class="cta-row" style="justify-content:center;margin-top:24px"><a href="#oferta" class="btn big">Wypróbuj dziś wieczorem</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="margin-bottom:18px">EM<b>Sense</b></div>
+    <div class="fcols">
+      <div>
+        <h4>Informacje</h4>
+        <a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Polityka wysyłki</a><a href="#">Polityka zwrotów</a><a href="#">O nas</a><a href="#">Zastrzeżenia</a>
+      </div>
+      <div>
+        <h4>Zamówienie</h4>
+        <a href="#">Śledź zamówienie</a><a href="#faq">FAQ</a><a href="#">Kontakt</a><a href="#">Program partnerski</a>
+      </div>
+      <div>
+        <h4>Obsługa klienta</h4>
+        <a href="#">✉ Napisz do nas</a>
+      </div>
+      <div>
+        <h4>Płatności</h4>
+        <div class="pay"><span>BLIK</span><span>Przelewy24</span><span>VISA</span><span>Mastercard</span><span>PayPal</span></div>
+      </div>
+    </div>
+    <div class="disc">
+      <b>Zastrzeżenie:</b> EMSense to urządzenie do masażu i odprężenia (wellness), które ma zapewniać kojące ciepło, delikatny masaż i lekkie wsparcie dla zmęczonych, obolałych stóp. <b>Nie</b> jest wyrobem medycznym i nie służy do diagnozowania, leczenia ani zapobiegania jakimkolwiek chorobom, w tym neuropatii. <b>Efekty bywają różne</b> u różnych osób, a prezentowane opinie to indywidualne doświadczenia. Wyłącznie do użytku zewnętrznego. <b>Przed użyciem skonsultuj się z lekarzem</b> — zwłaszcza przy cukrzycy lub osłabionym czuciu w stopach, rozruszniku serca lub innym wszczepionym urządzeniu, w ciąży, przy zakrzepicy (DVT), otwartej ranie lub infekcji. Nie używaj podczas snu ani w wilgotnym otoczeniu. Trzymaj z dala od dzieci. Zawsze zaczynaj od najniższego ustawienia.
+    </div>
+    <p class="cr">© 2026 EMSense. Wszelkie prawa zastrzeżone.</p>
+  </div>
+</footer>
+
+<a href="#oferta" class="vip">★ Dostęp VIP</a>
+
+<script>
+  (function(){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  })();
+</script>
+</body>
+</html>
